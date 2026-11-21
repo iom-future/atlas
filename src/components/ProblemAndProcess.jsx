@@ -30,7 +30,7 @@ export default function ProblemAndProcess() {
               <div className="pt-4">
                 <div className="relative overflow-hidden border border-[#0F1714]/10 bg-[#F8FAF8] rounded-sm">
                   <img
-                    src="/images/city-aerial-corridor.jpg"
+                    src={`${import.meta.env.BASE_URL}images/city-aerial-corridor.jpg`}
                     alt="Aerial twilight view of a multi-modal urban transit corridor and boulevard"
                     width="1200"
                     height="675"

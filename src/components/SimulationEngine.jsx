@@ -101,7 +101,7 @@ export default function SimulationEngine() {
             {/* Dark Spatial Simulation Canvas */}
             <div className="lg:col-span-8 relative min-h-[380px] sm:min-h-[440px] bg-[#090E0C] overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08]">
               <img
-                src="/images/simulation-district.jpg"
+                src={`${import.meta.env.BASE_URL}images/simulation-district.jpg`}
                 alt="Architectural scale model of urban district network for simulation"
                 width="1200"
                 height="675"

@@ -552,42 +552,44 @@ export const COMPARISON_ROWS = [
   },
 ]
 
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`
+
 export const TEAM_MEMBERS = [
   {
     name: 'Chinedu Okafor',
     role: 'Co-Founder & Chief Executive Officer',
     bio: 'Former metropolitan transport systems advisor. Leads city partnerships and long-term urban intelligence strategy.',
-    image: '/images/team/chinedu-okafor.jpg',
+    image: assetUrl('images/team/chinedu-okafor.jpg'),
   },
   {
     name: 'Amina Bello',
     role: 'Co-Founder & Chief Technology Officer',
     bio: 'Systems architect specializing in distributed geospatial pipelines and large-scale urban network graphs.',
-    image: '/images/team/amina-bello.jpg',
+    image: assetUrl('images/team/amina-bello.jpg'),
   },
   {
     name: 'Tunde Adeyemi',
     role: 'Head of Spatial Intelligence',
     bio: 'Directs corridor analytics, multimodal origin–destination modeling, and metropolitan telemetry fusion.',
-    image: '/images/team/tunde-adeyemi.jpg',
+    image: assetUrl('images/team/tunde-adeyemi.jpg'),
   },
   {
     name: 'Ngozi Eze',
     role: 'Lead AI & Forecasting Engineer',
     bio: 'Builds time-series mobility demand models and bottleneck propagation forecasts for transit networks.',
-    image: '/images/team/ngozi-eze.jpg',
+    image: assetUrl('images/team/ngozi-eze.jpg'),
   },
   {
     name: 'Ibrahim Musa',
     role: 'Director of Urban Simulation',
     bio: 'Leads the City Simulation Engine, enabling planners to test infrastructure interventions before capital rollout.',
-    image: '/images/team/ibrahim-musa.jpg',
+    image: assetUrl('images/team/ibrahim-musa.jpg'),
   },
   {
     name: 'Funke Alabi',
     role: 'Head of Civic Design & Product',
     bio: 'Shapes the Atlas analytical workspace with a focus on cartographic clarity for public-sector decision-makers.',
-    image: '/images/team/funke-alabi.jpg',
+    image: assetUrl('images/team/funke-alabi.jpg'),
   },
 ]
 

@@ -13,7 +13,7 @@ export default function Hero({ onRequestAccess }) {
         {/* Generated urban mesh visual backdrop */}
         <div className="absolute inset-0 pointer-events-none select-none">
           <img
-            src="/images/hero-urban-mesh.jpg"
+            src={`${import.meta.env.BASE_URL}images/hero-urban-mesh.jpg`}
             alt=""
             width="1600"
             height="900"
