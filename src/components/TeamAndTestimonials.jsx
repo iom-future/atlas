@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { TEAM_MEMBERS, TESTIMONIALS } from '../data/atlasData'
+import Hyperspeed from './Hyperspeed'
 
 function PortraitFrame({ name, role, src }) {
   const [failed, setFailed] = useState(false)
@@ -140,23 +141,61 @@ export default function TeamAndTestimonials({ onRequestAccess }) {
         </div>
       </div>
 
-      {/* WHITE CLOSING CTA BAND — alternates cleanly between Dark Testimonials and Dark Footer */}
-      <div data-surface="light" className="border-t border-[#0F1714]/10 bg-[#F8FAF8]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      {/* CLOSING CTA BAND with Hyperspeed urban highway light-trail background */}
+      <div
+        data-surface="dark"
+        className="relative overflow-hidden border-t border-white/[0.08] bg-[#080B09] min-h-[420px] sm:min-h-[460px] flex items-center"
+      >
+        <Hyperspeed
+          curve="winding"
+          curvature={1}
+          speed={1}
+          boost={3}
+          fov={90}
+          boostFov={130}
+          lanes={3}
+          roadWidth={10}
+          medianWidth={2}
+          density={40}
+          trailLength={1}
+          lightSize={1}
+          poles={20}
+          dust={100}
+          glow={0.6}
+          reflections={0.5}
+          roadOpacity={0.14}
+          steer={0.35}
+          tailColors={['#15803D', '#22C55E', '#16A34A']}
+          headColors={['#2DD4BF', '#4ADE80', '#0F766E']}
+          poleColors={['#22C55E']}
+          theme="dark"
+          interactive
+        />
+
+        {/* Readability vignette — pointer-events-none so clicking/holding boosts Hyperspeed */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#080B09]/92 via-[#080B09]/65 to-[#080B09]/45"
+        />
+
+        <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-6 lg:px-10 py-24 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#0F1714] mb-3">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#22C55E] mb-4">
+              Click &amp; Hold To Accelerate Network Flow
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#F4F7F5] mb-4">
               Move from reacting to congestion to shaping how your city moves.
             </h2>
-            <p className="text-base text-[#52605A]">
+            <p className="text-base text-[#94A39B] leading-relaxed">
               Start with urban mobility analysis, demand forecasting, and scenario simulation for
               your metropolitan region.
             </p>
           </div>
-          <div className="shrink-0">
+          <div className="shrink-0 pointer-events-auto">
             <button
               type="button"
               onClick={onRequestAccess}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#15803D] text-white hover:bg-[#166534] transition-colors rounded-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#22C55E] text-[#080B09] hover:bg-[#4ADE80] transition-colors rounded-sm cursor-pointer"
             >
               Request City Briefing
               <ArrowUpRight className="w-4 h-4" />

@@ -108,17 +108,20 @@ export default function Navbar({ onRequestAccess }) {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${headerClasses}`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         <a
           href="#"
           onClick={() => handleNavClick('overview')}
-          className="focus:outline-none"
+          className="focus:outline-none shrink-0"
         >
           <AtlasLogo theme={isDarkSurface ? 'dark' : 'light'} />
         </a>
 
-        {/* Primary nav with non-travelling marker indicator (appears directly on active link, no dot) */}
-        <nav className="hidden md:flex items-center gap-7 h-full" aria-label="Primary navigation">
+        {/* Primary nav with fluid desktop scaling and non-travelling marker indicator */}
+        <nav
+          className="hidden md:flex items-center gap-[clamp(0.75rem,2vw,1.75rem)] h-full min-w-0"
+          aria-label="Primary navigation"
+        >
           {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -127,7 +130,7 @@ export default function Navbar({ onRequestAccess }) {
                 href={item.href}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative h-full inline-flex items-center text-sm transition-colors ${
+                className={`relative h-full inline-flex items-center whitespace-nowrap text-[clamp(0.72rem,1.08vw,0.875rem)] transition-colors ${
                   isDarkSurface
                     ? isActive
                       ? 'text-[#F4F7F5] font-medium'
@@ -151,29 +154,18 @@ export default function Navbar({ onRequestAccess }) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-5">
-          <a
-            href="#workspace"
-            onClick={() => handleNavClick('workspace')}
-            className={`text-sm transition-colors ${
-              isDarkSurface
-                ? 'text-[#94A39B] hover:text-[#F4F7F5]'
-                : 'text-[#52605A] hover:text-[#0F1714]'
-            }`}
-          >
-            Explore Workspace
-          </a>
+        <div className="hidden md:flex items-center shrink-0">
           <button
             type="button"
             onClick={onRequestAccess}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 text-[clamp(0.72rem,1.08vw,0.875rem)] font-medium whitespace-nowrap rounded-sm transition-colors cursor-pointer ${
               isDarkSurface
                 ? 'bg-[#22C55E] text-[#090E0C] hover:bg-[#4ADE80]'
                 : 'bg-[#15803D] text-white hover:bg-[#166534]'
             }`}
           >
             Request Briefing
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
 
@@ -227,20 +219,10 @@ export default function Navbar({ onRequestAccess }) {
             })}
           </div>
           <div
-            className={`pt-4 border-t flex flex-col gap-3 ${
+            className={`pt-4 border-t ${
               isDarkSurface ? 'border-white/[0.08]' : 'border-[#0F1714]/10'
             }`}
           >
-            <a
-              href="#workspace"
-              onClick={() => {
-                handleNavClick('workspace')
-                setMobileOpen(false)
-              }}
-              className={`text-sm py-2 ${isDarkSurface ? 'text-[#F4F7F5]' : 'text-[#0F1714]'}`}
-            >
-              Explore Workspace
-            </a>
             <button
               type="button"
               onClick={() => {
