@@ -6,6 +6,8 @@ import Capabilities from './components/Capabilities'
 import SimulationEngine from './components/SimulationEngine'
 import IntelligenceWorkspace from './components/IntelligenceWorkspace'
 import AudienceAndAdvantage from './components/AudienceAndAdvantage'
+import AtlasVsNavigation from './components/AtlasVsNavigation'
+import TeamAndTestimonials from './components/TeamAndTestimonials'
 import Footer from './components/Footer'
 import RequestAccessModal from './components/RequestAccessModal'
 
@@ -22,6 +24,8 @@ export default function App() {
         <SimulationEngine />
         <IntelligenceWorkspace />
         <AudienceAndAdvantage onRequestAccess={() => setModalOpen(true)} />
+        <AtlasVsNavigation />
+        <TeamAndTestimonials onRequestAccess={() => setModalOpen(true)} />
       </main>
       <Footer />
       <RequestAccessModal open={modalOpen} onClose={() => setModalOpen(false)} />

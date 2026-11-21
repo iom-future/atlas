@@ -518,3 +518,100 @@ export const TECHNOLOGY_STACK = [
   'Counterfactual simulation engine',
   'Predictive bottleneck modeling',
 ]
+
+export const COMPARISON_ROWS = [
+  {
+    dimension: 'Primary Purpose',
+    atlas: 'Help cities understand, forecast, and improve how urban networks move.',
+    navigation: 'Guide individual drivers or riders from Point A to Point B.',
+  },
+  {
+    dimension: 'Congestion Analysis',
+    atlas: 'Diagnoses root causes, recurring structural bottlenecks, and network spillover.',
+    navigation: 'Displays red or yellow road segments after congestion has already formed.',
+  },
+  {
+    dimension: 'Time Horizon',
+    atlas: 'Historical baselines, live city pulse, and multi-hour to multi-year demand forecasts.',
+    navigation: 'Immediate travel time and short-term ETA estimates only.',
+  },
+  {
+    dimension: 'Scenario Simulation',
+    atlas: 'Simulates new roads, transit routes, closures, and developments before construction.',
+    navigation: 'No counterfactual modeling or infrastructure impact simulation.',
+  },
+  {
+    dimension: 'System Scope',
+    atlas: 'Connects roads, public transit, pedestrian activity, and commercial land use together.',
+    navigation: 'Focuses primarily on isolated road segments and vehicle routing.',
+  },
+  {
+    dimension: 'Privacy Architecture',
+    atlas: 'Built exclusively on aggregated, anonymized flow graphs—never tracking individuals.',
+    navigation: 'Relies on continuous individual GPS location tracking and personal accounts.',
+  },
+]
+
+export const TEAM_MEMBERS = [
+  {
+    name: 'Chinedu Okafor',
+    role: 'Co-Founder & Chief Executive Officer',
+    bio: 'Former metropolitan transport systems advisor. Leads city partnerships and long-term urban intelligence strategy.',
+    image: '/images/team/chinedu-okafor.jpg',
+  },
+  {
+    name: 'Amina Bello',
+    role: 'Co-Founder & Chief Technology Officer',
+    bio: 'Systems architect specializing in distributed geospatial pipelines and large-scale urban network graphs.',
+    image: '/images/team/amina-bello.jpg',
+  },
+  {
+    name: 'Tunde Adeyemi',
+    role: 'Head of Spatial Intelligence',
+    bio: 'Directs corridor analytics, multimodal origin–destination modeling, and metropolitan telemetry fusion.',
+    image: '/images/team/tunde-adeyemi.jpg',
+  },
+  {
+    name: 'Ngozi Eze',
+    role: 'Lead AI & Forecasting Engineer',
+    bio: 'Builds time-series mobility demand models and bottleneck propagation forecasts for transit networks.',
+    image: '/images/team/ngozi-eze.jpg',
+  },
+  {
+    name: 'Ibrahim Musa',
+    role: 'Director of Urban Simulation',
+    bio: 'Leads the City Simulation Engine, enabling planners to test infrastructure interventions before capital rollout.',
+    image: '/images/team/ibrahim-musa.jpg',
+  },
+  {
+    name: 'Funke Alabi',
+    role: 'Head of Civic Design & Product',
+    bio: 'Shapes the Atlas analytical workspace with a focus on cartographic clarity for public-sector decision-makers.',
+    image: '/images/team/funke-alabi.jpg',
+  },
+]
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      'Before Atlas, we spent months reconciling traffic counts with transit ridership spreadsheets. Now our planning team can test a proposed bus priority corridor in an afternoon and see exactly how spillover affects neighboring districts.',
+    author: 'Engr. Babatunde Fashola-Williams',
+    role: 'Director of Corridor Planning',
+    organization: 'Metropolitan Transport Authority',
+  },
+  {
+    quote:
+      'Consumer map feeds only told us a bridge was congested every evening at 5:30. Atlas traced the root cause to an upstream arterial merge and staggered commercial egress—saving us from an unnecessary road-widening project.',
+    author: 'Dr. Clara Lindholm',
+    role: 'Chief Urban Mobility Planner',
+    organization: 'Nordic Civic Infrastructure Office',
+  },
+  {
+    quote:
+      'Evaluating the mobility impact of a 160,000 m² waterfront district used to rely on static five-year-old assumptions. Atlas gave our engineering board a clear, defensible demand forecast across rail, bus, and curbside access.',
+    author: 'Yusuf Danjuma',
+    role: 'Principal Infrastructure Strategist',
+    organization: 'West Africa Urban Development Partners',
+  },
+]
+

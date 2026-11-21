@@ -2,19 +2,13 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Play } from 'lucide-react'
 import { CORE_QUESTIONS } from '../data/atlasData'
 
-const FLOW_PATHS = [
-  { d: 'M -40 420 C 180 390, 380 310, 620 290 C 860 270, 1080 210, 1480 180', color: '#22C55E', duration: 9, delay: 0 },
-  { d: 'M -20 260 C 240 275, 470 330, 740 310 C 980 292, 1210 245, 1480 265', color: '#2DD4BF', duration: 11, delay: 1.4 },
-  { d: 'M 220 560 C 390 430, 560 350, 780 250 C 960 165, 1150 110, 1380 40', color: '#22C55E', duration: 10, delay: 2.2 },
-]
-
 export default function Hero({ onRequestAccess }) {
   return (
     <section className="relative flex flex-col justify-between overflow-hidden">
-      {/* DARK HERO CANVAS */}
+      {/* DARK HERO CANVAS — full screen height */}
       <div
         data-surface="dark"
-        className="relative min-h-[82vh] flex flex-col justify-center pt-28 pb-24 bg-[#090E0C] overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-center pt-24 pb-20 bg-[#090E0C] overflow-hidden"
       >
         {/* Generated urban mesh visual backdrop */}
         <div className="absolute inset-0 pointer-events-none select-none">
@@ -25,36 +19,6 @@ export default function Hero({ onRequestAccess }) {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#090E0C] via-[#090E0C]/85 to-[#090E0C]/35" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#090E0C] via-transparent to-[#090E0C]/65" />
-
-          {/* Subtle animated emerald-green vector mobility streams */}
-          <svg
-            viewBox="0 0 1440 600"
-            fill="none"
-            preserveAspectRatio="xMidYMid slice"
-            className="absolute inset-0 w-full h-full opacity-60"
-            aria-hidden="true"
-          >
-            {FLOW_PATHS.map((path, i) => (
-              <g key={i}>
-                <path d={path.d} stroke={path.color} strokeWidth="0.75" strokeOpacity="0.22" />
-                <motion.path
-                  d={path.d}
-                  stroke={path.color}
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeDasharray="64 420"
-                  initial={{ strokeDashoffset: 484 }}
-                  animate={{ strokeDashoffset: 0 }}
-                  transition={{
-                    duration: path.duration,
-                    repeat: Infinity,
-                    ease: 'linear',
-                    delay: path.delay,
-                  }}
-                />
-              </g>
-            ))}
-          </svg>
         </div>
 
         {/* Main Hero Editorial Block */}

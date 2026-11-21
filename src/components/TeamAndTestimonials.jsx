@@ -1,0 +1,169 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
+import { TEAM_MEMBERS, TESTIMONIALS } from '../data/atlasData'
+
+function PortraitFrame({ name, role, src }) {
+  const [failed, setFailed] = useState(false)
+  const initials = name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+
+  if (failed) {
+    return (
+      <div className="aspect-[4/4.3] w-full bg-[#ECEFED] bg-urban-grid border-b border-[#0F1714]/10 flex flex-col items-center justify-center p-6 select-none">
+        <div className="w-20 h-20 rounded-full border border-[#0F1714]/15 bg-white flex items-center justify-center mb-3">
+          <span className="font-display text-2xl font-medium text-[#0F1714] tracking-tight">
+            {initials}
+          </span>
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52605A]">
+          {name}
+        </span>
+      </div>
+    )
+  }
+
+  return (
+    <div className="aspect-[4/4.3] w-full overflow-hidden bg-[#F1F5F2] border-b border-[#0F1714]/10">
+      <img
+        src={src}
+        alt={`${name}, ${role}`}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        loading="lazy"
+      />
+    </div>
+  )
+}
+
+export default function TeamAndTestimonials({ onRequestAccess }) {
+  return (
+    <section className="relative">
+      {/* WHITE BAND: Team of Six */}
+      <div
+        id="team"
+        data-surface="light"
+        className="bg-white border-t border-[#0F1714]/10 py-24 lg:py-32 scroll-mt-16"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#15803D] font-medium mb-4">
+                Leadership &amp; Engineering
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#0F1714]">
+                The team building the intelligence layer for modern cities.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base text-[#52605A] leading-relaxed">
+                Urban transport engineers, geospatial architects, AI researchers, and civic product
+                designers working together to make city movement legible.
+              </p>
+            </div>
+          </div>
+
+          {/* Clean 6-member editorial portrait grid — zero number tags, zero pill clutter */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#0F1714]/10">
+            {TEAM_MEMBERS.map((member, idx) => (
+              <motion.article
+                key={member.name}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="group border-r border-b border-[#0F1714]/10 bg-white hover:bg-[#F8FAF8] transition-colors flex flex-col"
+              >
+                <PortraitFrame name={member.name} role={member.role} src={member.image} />
+                <div className="p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display text-xl font-medium text-[#0F1714] mb-1">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#15803D] font-medium mb-3.5">
+                      {member.role}
+                    </p>
+                    <p className="text-sm text-[#52605A] leading-relaxed">{member.bio}</p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* DARK BAND: Institutional Testimonials */}
+      <div
+        id="testimonials"
+        data-surface="dark"
+        className="bg-[#090E0C] border-t border-white/[0.08] py-24 lg:py-32 scroll-mt-16"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="max-w-2xl mb-16">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#22C55E] mb-4">
+              From Planning Teams
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#F4F7F5]">
+              Trusted by the planners and engineers shaping urban mobility.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-white/[0.09]">
+            {TESTIMONIALS.map((item, idx) => (
+              <motion.blockquote
+                key={item.author}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="p-8 sm:p-9 border-r border-b border-white/[0.09] bg-[#0F1714]/70 flex flex-col justify-between gap-8"
+              >
+                <p className="text-[15px] sm:text-base text-[#F4F7F5]/90 leading-relaxed">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <footer className="pt-5 border-t border-white/[0.08]">
+                  <p className="font-display text-base font-medium text-[#F4F7F5]">
+                    {item.author}
+                  </p>
+                  <p className="text-xs text-[#94A39B] mt-0.5">{item.role}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#22C55E] mt-1.5">
+                    {item.organization}
+                  </p>
+                </footer>
+              </motion.blockquote>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* WHITE CLOSING CTA BAND — alternates cleanly between Dark Testimonials and Dark Footer */}
+      <div data-surface="light" className="border-t border-[#0F1714]/10 bg-[#F8FAF8]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#0F1714] mb-3">
+              Move from reacting to congestion to shaping how your city moves.
+            </h2>
+            <p className="text-base text-[#52605A]">
+              Start with urban mobility analysis, demand forecasting, and scenario simulation for
+              your metropolitan region.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <button
+              type="button"
+              onClick={onRequestAccess}
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#15803D] text-white hover:bg-[#166534] transition-colors rounded-sm cursor-pointer"
+            >
+              Request City Briefing
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

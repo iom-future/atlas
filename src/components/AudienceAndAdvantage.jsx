@@ -159,31 +159,6 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
           </div>
         </div>
       </div>
-
-      {/* DARK CLOSING CTA BAND */}
-      <div data-surface="dark" className="border-t border-white/[0.08] bg-[#0B110F]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#F4F7F5] mb-3">
-              Move from reacting to congestion to shaping how your city moves.
-            </h2>
-            <p className="text-base text-[#94A39B]">
-              Start with urban mobility analysis, demand forecasting, and scenario simulation for
-              your metropolitan region.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={onRequestAccess}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium bg-[#22C55E] text-[#090E0C] hover:bg-[#4ADE80] transition-colors rounded-sm cursor-pointer"
-            >
-              Request City Briefing
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
   )
 }

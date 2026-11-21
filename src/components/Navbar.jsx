@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import AtlasLogo from './AtlasLogo'
 
@@ -7,7 +7,8 @@ const NAV_LINKS = [
   { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
   { id: 'simulation', label: 'Simulation', href: '#simulation' },
   { id: 'workspace', label: 'Workspace', href: '#workspace' },
-  { id: 'sectors', label: 'Sectors', href: '#sectors' },
+  { id: 'comparison', label: 'Compare', href: '#comparison' },
+  { id: 'team', label: 'Team', href: '#team' },
 ]
 
 export default function Navbar({ onRequestAccess }) {
@@ -16,11 +17,56 @@ export default function Navbar({ onRequestAccess }) {
   const [activeSection, setActiveSection] = useState('overview')
   const [isDarkSurface, setIsDarkSurface] = useState(true)
 
+  // Locks scroll-spy while smooth-scrolling to a clicked nav link so the marker
+  // never jumps through intermediate nav items.
+  const lockedTargetRef = useRef(null)
+  const unlockTimerRef = useRef(null)
+
+  const handleNavClick = (sectionId) => {
+    setActiveSection(sectionId)
+    lockedTargetRef.current = sectionId
+    if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current)
+    // Fallback unlock in case the page is already at the target and no scroll events fire
+    unlockTimerRef.current = setTimeout(() => {
+      lockedTargetRef.current = null
+    }, 900)
+  }
+
   useEffect(() => {
+    const releaseLockOnManualInput = () => {
+      if (lockedTargetRef.current) {
+        lockedTargetRef.current = null
+        if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current)
+      }
+    }
+
     const updateScrollState = () => {
       setScrolled(window.scrollY > 16)
 
-      // Determine active nav section based on scroll position
+      // Detect whether the band currently behind the navbar is dark or light
+      const themedBands = document.querySelectorAll('[data-surface]')
+      let darkBehindNav = true
+      const navSampleY = 36
+
+      themedBands.forEach((band) => {
+        const rect = band.getBoundingClientRect()
+        if (rect.top <= navSampleY && rect.bottom > navSampleY) {
+          darkBehindNav = band.getAttribute('data-surface') === 'dark'
+        }
+      })
+      setIsDarkSurface(darkBehindNav)
+
+      // While programmatically scrolling to a clicked nav link, keep the marker locked
+      // on the clicked target and unlock shortly after scrolling settles.
+      if (lockedTargetRef.current) {
+        if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current)
+        unlockTimerRef.current = setTimeout(() => {
+          lockedTargetRef.current = null
+        }, 150)
+        return
+      }
+
+      // Normal manual scroll-spy
       const triggerOffset = 140
       let current = NAV_LINKS[0].id
 
@@ -38,28 +84,19 @@ export default function Navbar({ onRequestAccess }) {
       }
 
       setActiveSection(current)
-
-      // Detect whether the band currently behind the navbar is dark or light
-      const themedBands = document.querySelectorAll('[data-surface]')
-      let darkBehindNav = true
-      const navSampleY = 36
-
-      themedBands.forEach((band) => {
-        const rect = band.getBoundingClientRect()
-        if (rect.top <= navSampleY && rect.bottom > navSampleY) {
-          darkBehindNav = band.getAttribute('data-surface') === 'dark'
-        }
-      })
-
-      setIsDarkSurface(darkBehindNav)
     }
 
     updateScrollState()
     window.addEventListener('scroll', updateScrollState, { passive: true })
     window.addEventListener('resize', updateScrollState, { passive: true })
+    window.addEventListener('wheel', releaseLockOnManualInput, { passive: true })
+    window.addEventListener('touchstart', releaseLockOnManualInput, { passive: true })
     return () => {
       window.removeEventListener('scroll', updateScrollState)
       window.removeEventListener('resize', updateScrollState)
+      window.removeEventListener('wheel', releaseLockOnManualInput)
+      window.removeEventListener('touchstart', releaseLockOnManualInput)
+      if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current)
     }
   }, [])
 
@@ -74,7 +111,7 @@ export default function Navbar({ onRequestAccess }) {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <a
           href="#"
-          onClick={() => setActiveSection('overview')}
+          onClick={() => handleNavClick('overview')}
           className="focus:outline-none"
         >
           <AtlasLogo theme={isDarkSurface ? 'dark' : 'light'} />
@@ -88,7 +125,7 @@ export default function Navbar({ onRequestAccess }) {
               <a
                 key={item.id}
                 href={item.href}
-                onClick={() => setActiveSection(item.id)}
+                onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative h-full inline-flex items-center text-sm transition-colors ${
                   isDarkSurface
@@ -117,7 +154,7 @@ export default function Navbar({ onRequestAccess }) {
         <div className="hidden md:flex items-center gap-5">
           <a
             href="#workspace"
-            onClick={() => setActiveSection('workspace')}
+            onClick={() => handleNavClick('workspace')}
             className={`text-sm transition-colors ${
               isDarkSurface
                 ? 'text-[#94A39B] hover:text-[#F4F7F5]'
@@ -170,7 +207,7 @@ export default function Navbar({ onRequestAccess }) {
                   key={item.id}
                   href={item.href}
                   onClick={() => {
-                    setActiveSection(item.id)
+                    handleNavClick(item.id)
                     setMobileOpen(false)
                   }}
                   aria-current={isActive ? 'page' : undefined}
@@ -197,7 +234,7 @@ export default function Navbar({ onRequestAccess }) {
             <a
               href="#workspace"
               onClick={() => {
-                setActiveSection('workspace')
+                handleNavClick('workspace')
                 setMobileOpen(false)
               }}
               className={`text-sm py-2 ${isDarkSurface ? 'text-[#F4F7F5]' : 'text-[#0F1714]'}`}
