@@ -1,0 +1,30 @@
+import { useState } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import ProblemAndProcess from './components/ProblemAndProcess'
+import Capabilities from './components/Capabilities'
+import SimulationEngine from './components/SimulationEngine'
+import IntelligenceWorkspace from './components/IntelligenceWorkspace'
+import AudienceAndAdvantage from './components/AudienceAndAdvantage'
+import Footer from './components/Footer'
+import RequestAccessModal from './components/RequestAccessModal'
+
+export default function App() {
+  const [modalOpen, setModalOpen] = useState(false)
+
+  return (
+    <div className="min-h-screen bg-[#F8FAF8] text-[#0F1714]">
+      <Navbar onRequestAccess={() => setModalOpen(true)} />
+      <main>
+        <Hero onRequestAccess={() => setModalOpen(true)} />
+        <ProblemAndProcess />
+        <Capabilities />
+        <SimulationEngine />
+        <IntelligenceWorkspace />
+        <AudienceAndAdvantage onRequestAccess={() => setModalOpen(true)} />
+      </main>
+      <Footer />
+      <RequestAccessModal open={modalOpen} onClose={() => setModalOpen(false)} />
+    </div>
+  )
+}

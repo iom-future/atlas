@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-atlas-bg: #F8FAF8;
+  --color-atlas-secondary: #F1F5F2;
+  --color-atlas-surface: #FFFFFF;
+  --color-atlas-primary: #15803D;
+  --color-atlas-teal: #0F766E;
+  --color-atlas-warning: #B45309;
+  --color-atlas-text: #0F1714;
+  --color-atlas-muted: #52605A;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F8FAF8;
+    color: #0F1714;
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: rgba(21, 128, 61, 0.16);
+    color: #0F1714;
+  }
+}
+
+/* Subtle architectural coordinate grid */
+.bg-urban-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 20, 0.045) 1px, transparent 1px);
+}
+
+/* Subtle fine telemetry grid */
+.bg-telemetry-grid {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(21, 128, 61, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 128, 61, 0.06) 1px, transparent 1px);
+}
+
+/* Custom subtle light scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5CF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A9B8AF;
+}
