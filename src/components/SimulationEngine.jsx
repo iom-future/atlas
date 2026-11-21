@@ -103,6 +103,10 @@ export default function SimulationEngine() {
               <img
                 src="/images/simulation-district.jpg"
                 alt="Architectural scale model of urban district network for simulation"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-center opacity-45 hue-rotate-[-45deg] saturate-90"
               />
               <div className="absolute inset-0 bg-[#090E0C]/50" />

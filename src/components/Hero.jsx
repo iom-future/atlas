@@ -15,6 +15,10 @@ export default function Hero({ onRequestAccess }) {
           <img
             src="/images/hero-urban-mesh.jpg"
             alt=""
+            width="1600"
+            height="900"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-45 hue-rotate-[-48deg] saturate-90"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#090E0C] via-[#090E0C]/85 to-[#090E0C]/35" />

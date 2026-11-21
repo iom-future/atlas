@@ -86,14 +86,24 @@ export default function Navbar({ onRequestAccess }) {
       setActiveSection(current)
     }
 
+    let rafId = 0
+    const onScrollOrResize = () => {
+      if (rafId) return
+      rafId = requestAnimationFrame(() => {
+        rafId = 0
+        updateScrollState()
+      })
+    }
+
     updateScrollState()
-    window.addEventListener('scroll', updateScrollState, { passive: true })
-    window.addEventListener('resize', updateScrollState, { passive: true })
+    window.addEventListener('scroll', onScrollOrResize, { passive: true })
+    window.addEventListener('resize', onScrollOrResize, { passive: true })
     window.addEventListener('wheel', releaseLockOnManualInput, { passive: true })
     window.addEventListener('touchstart', releaseLockOnManualInput, { passive: true })
     return () => {
-      window.removeEventListener('scroll', updateScrollState)
-      window.removeEventListener('resize', updateScrollState)
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('resize', onScrollOrResize)
       window.removeEventListener('wheel', releaseLockOnManualInput)
       window.removeEventListener('touchstart', releaseLockOnManualInput)
       if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current)

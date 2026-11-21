@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ProblemAndProcess from './components/ProblemAndProcess'
@@ -9,7 +9,8 @@ import AudienceAndAdvantage from './components/AudienceAndAdvantage'
 import AtlasVsNavigation from './components/AtlasVsNavigation'
 import TeamAndTestimonials from './components/TeamAndTestimonials'
 import Footer from './components/Footer'
-import RequestAccessModal from './components/RequestAccessModal'
+
+const RequestAccessModal = lazy(() => import('./components/RequestAccessModal'))
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -28,7 +29,11 @@ export default function App() {
         <TeamAndTestimonials onRequestAccess={() => setModalOpen(true)} />
       </main>
       <Footer />
-      <RequestAccessModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <RequestAccessModal open={modalOpen} onClose={() => setModalOpen(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }

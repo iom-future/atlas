@@ -32,8 +32,11 @@ export default function ProblemAndProcess() {
                   <img
                     src="/images/city-aerial-corridor.jpg"
                     alt="Aerial twilight view of a multi-modal urban transit corridor and boulevard"
+                    width="1200"
+                    height="675"
                     className="w-full h-64 sm:h-72 object-cover object-center"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="px-4 py-3 bg-white border-t border-[#0F1714]/10 flex items-center justify-between text-xs font-mono text-[#52605A]">
                     <span>METROPOLITAN ARTERIAL CORRIDOR</span>

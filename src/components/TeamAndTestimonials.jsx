@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { TEAM_MEMBERS, TESTIMONIALS } from '../data/atlasData'
-import Hyperspeed from './Hyperspeed'
+
+const Hyperspeed = lazy(() => import('./Hyperspeed'))
 
 function PortraitFrame({ name, role, src }) {
   const [failed, setFailed] = useState(false)
@@ -33,15 +34,36 @@ function PortraitFrame({ name, role, src }) {
       <img
         src={src}
         alt={`${name}, ${role}`}
+        width="720"
+        height="960"
         onError={() => setFailed(true)}
         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
         loading="lazy"
+        decoding="async"
       />
     </div>
   )
 }
 
 export default function TeamAndTestimonials({ onRequestAccess }) {
+  const ctaRef = useRef(null)
+  const [loadHyperspeed, setLoadHyperspeed] = useState(false)
+
+  useEffect(() => {
+    const el = ctaRef.current
+    if (!el || loadHyperspeed) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLoadHyperspeed(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '320px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [loadHyperspeed])
   return (
     <section className="relative">
       {/* WHITE BAND: Team of Six */}
@@ -141,36 +163,41 @@ export default function TeamAndTestimonials({ onRequestAccess }) {
         </div>
       </div>
 
-      {/* CLOSING CTA BAND with Hyperspeed urban highway light-trail background */}
+      {/* CLOSING CTA BAND with lazy-loaded Hyperspeed urban highway light-trail background */}
       <div
+        ref={ctaRef}
         data-surface="dark"
         className="relative overflow-hidden border-t border-white/[0.08] bg-[#080B09] min-h-[420px] sm:min-h-[460px] flex items-center"
       >
-        <Hyperspeed
-          curve="winding"
-          curvature={1}
-          speed={1}
-          boost={3}
-          fov={90}
-          boostFov={130}
-          lanes={3}
-          roadWidth={10}
-          medianWidth={2}
-          density={40}
-          trailLength={1}
-          lightSize={1}
-          poles={20}
-          dust={100}
-          glow={0.6}
-          reflections={0.5}
-          roadOpacity={0.14}
-          steer={0.35}
-          tailColors={['#15803D', '#22C55E', '#16A34A']}
-          headColors={['#2DD4BF', '#4ADE80', '#0F766E']}
-          poleColors={['#22C55E']}
-          theme="dark"
-          interactive
-        />
+        {loadHyperspeed && (
+          <Suspense fallback={null}>
+            <Hyperspeed
+              curve="winding"
+              curvature={1}
+              speed={1}
+              boost={3}
+              fov={90}
+              boostFov={130}
+              lanes={3}
+              roadWidth={10}
+              medianWidth={2}
+              density={40}
+              trailLength={1}
+              lightSize={1}
+              poles={20}
+              dust={100}
+              glow={0.6}
+              reflections={0.5}
+              roadOpacity={0.14}
+              steer={0.35}
+              tailColors={['#15803D', '#22C55E', '#16A34A']}
+              headColors={['#2DD4BF', '#4ADE80', '#0F766E']}
+              poleColors={['#22C55E']}
+              theme="dark"
+              interactive
+            />
+          </Suspense>
+        )}
 
         {/* Readability vignette — pointer-events-none so clicking/holding boosts Hyperspeed */}
         <div
