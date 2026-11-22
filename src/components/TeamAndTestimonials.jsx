@@ -45,6 +45,38 @@ function PortraitFrame({ name, role, src }) {
   )
 }
 
+function TestimonialAvatar({ name, src }) {
+  const [failed, setFailed] = useState(false)
+  const initials = name
+    .replace(/^(Engr\.|Dr\.)\s+/i, '')
+    .split(/[\s-]+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+
+  if (failed) {
+    return (
+      <div className="w-11 h-11 rounded-full border border-white/15 bg-[#16221D] shrink-0 flex items-center justify-center select-none">
+        <span className="font-mono text-xs font-medium text-[#22C55E]">{initials}</span>
+      </div>
+    )
+  }
+
+  return (
+    <img
+      src={src}
+      alt={name}
+      width="44"
+      height="44"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="w-11 h-11 rounded-full object-cover object-top border border-white/15 shrink-0 bg-[#16221D]"
+    />
+  )
+}
+
 export default function TeamAndTestimonials({ onRequestAccess }) {
   const ctaRef = useRef(null)
   const [loadHyperspeed, setLoadHyperspeed] = useState(false)
@@ -148,14 +180,17 @@ export default function TeamAndTestimonials({ onRequestAccess }) {
                 <p className="text-[15px] sm:text-base text-[#F4F7F5]/90 leading-relaxed">
                   &ldquo;{item.quote}&rdquo;
                 </p>
-                <footer className="pt-5 border-t border-white/[0.08]">
-                  <p className="font-display text-base font-medium text-[#F4F7F5]">
-                    {item.author}
-                  </p>
-                  <p className="text-xs text-[#94A39B] mt-0.5">{item.role}</p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#22C55E] mt-1.5">
-                    {item.organization}
-                  </p>
+                <footer className="pt-5 border-t border-white/[0.08] flex items-center gap-3.5">
+                  <TestimonialAvatar name={item.author} src={item.avatar} />
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-medium text-[#F4F7F5] truncate">
+                      {item.author}
+                    </p>
+                    <p className="text-xs text-[#94A39B] mt-0.5">{item.role}</p>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#22C55E] mt-1">
+                      {item.organization}
+                    </p>
+                  </div>
                 </footer>
               </motion.blockquote>
             ))}

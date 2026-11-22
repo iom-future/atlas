@@ -600,6 +600,7 @@ export const TESTIMONIALS = [
     author: 'Engr. Babatunde Fashola-Williams',
     role: 'Director of Corridor Planning',
     organization: 'Metropolitan Transport Authority',
+    avatar: assetUrl('images/testimonials/babatunde-williams.jpg'),
   },
   {
     quote:
@@ -607,6 +608,7 @@ export const TESTIMONIALS = [
     author: 'Dr. Clara Lindholm',
     role: 'Chief Urban Mobility Planner',
     organization: 'Nordic Civic Infrastructure Office',
+    avatar: assetUrl('images/testimonials/clara-lindholm.jpg'),
   },
   {
     quote:
@@ -614,6 +616,7 @@ export const TESTIMONIALS = [
     author: 'Yusuf Danjuma',
     role: 'Principal Infrastructure Strategist',
     organization: 'West Africa Urban Development Partners',
+    avatar: assetUrl('images/testimonials/yusuf-danjuma.jpg'),
   },
 ]
 
