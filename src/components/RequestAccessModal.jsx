@@ -99,7 +99,7 @@ export default function RequestAccessModal({ open, onClose }) {
                     onClick={handleClose}
                     className="px-5 py-2.5 text-sm font-medium bg-[#15803D] text-white rounded-sm hover:bg-[#166534] transition-colors cursor-pointer"
                   >
-                    Return to Atlas
+                    Return to Stradavora
                   </button>
                 </div>
               </div>

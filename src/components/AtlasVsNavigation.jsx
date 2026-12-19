@@ -16,13 +16,13 @@ export default function AtlasVsNavigation() {
               Category Distinction
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#F4F7F5]">
-              Atlas vs. Navigation Sites.
+              Stradavora vs. Navigation Sites.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-base text-[#94A39B] leading-relaxed">
               Consumer navigation platforms are built to route individuals around existing traffic.
-              Atlas is built to help cities understand why movement behaves the way it does—and
+              Stradavora is built to help cities understand why movement behaves the way it does—and
               improve the underlying network.
             </p>
           </div>
@@ -36,7 +36,7 @@ export default function AtlasVsNavigation() {
               Dimension
             </div>
             <div className="md:col-span-5 px-6 py-4 border-l border-white/[0.09] font-mono text-[11px] uppercase tracking-[0.16em] text-[#22C55E]">
-              Atlas Urban Intelligence
+              Stradavora Urban Intelligence
             </div>
             <div className="md:col-span-4 px-6 py-4 border-l border-white/[0.09] font-mono text-[11px] uppercase tracking-[0.16em] text-[#94A39B]">
               Consumer Navigation &amp; Map Sites
@@ -62,7 +62,7 @@ export default function AtlasVsNavigation() {
 
                 <div className="md:col-span-5 px-6 py-4 md:py-6 md:border-l border-white/[0.08] bg-[#14201B]/65">
                   <p className="md:hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[#22C55E] mb-1.5">
-                    Atlas
+                    Stradavora
                   </p>
                   <div className="flex items-start gap-3">
                     <Check className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />

@@ -44,7 +44,7 @@ export default function Hero({ onRequestAccess }) {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#94A39B] leading-relaxed max-w-2xl mb-10 font-normal">
-              Atlas brings together fragmented urban mobility signals so cities, transportation
+              Stradavora brings together fragmented urban mobility signals so cities, transportation
               authorities, and planners can understand why congestion forms, anticipate shifting
               demand, and simulate infrastructure changes before they are built.
             </p>

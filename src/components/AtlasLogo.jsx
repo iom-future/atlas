@@ -7,7 +7,7 @@ export default function AtlasLogo({
   const ink = isDark ? '#F4F7F5' : '#0F1714'
   const primaryGreen = isDark ? '#22C55E' : '#15803D'
   const secondaryTeal = isDark ? '#2DD4BF' : '#0F766E'
-  const mutedLine = isDark ? '#94A39B' : '#52605A'
+  const gridStroke = isDark ? 'rgba(244,247,245,0.22)' : 'rgba(15,23,20,0.18)'
 
   return (
     <span className="inline-flex items-center gap-3 select-none">
@@ -18,19 +18,17 @@ export default function AtlasLogo({
         className={className}
         aria-hidden="true"
       >
-        {/* Architectural structural frame representing interconnected urban systems */}
+        {/* Stradavora geometric S-corridor mark: interconnected urban arteries & central node */}
+        <rect x="2.5" y="2.5" width="27" height="27" rx="4" stroke={gridStroke} strokeWidth="1" />
         <path
-          d="M5 25L16 5L27 25"
+          d="M23.5 8.5H12.5C10 8.5 8.5 10 8.5 12.25C8.5 14.5 10 16 12.5 16H19.5C22 16 23.5 17.5 23.5 19.75C23.5 22 22 23.5 19.5 23.5H8.5"
           stroke={ink}
-          strokeWidth="1.65"
+          strokeWidth="1.9"
           strokeLinecap="square"
-          strokeLinejoin="miter"
         />
-        <path d="M9.5 17H22.5" stroke={primaryGreen} strokeWidth="1.7" />
-        <path d="M16 5V25" stroke={secondaryTeal} strokeWidth="1.25" strokeOpacity="0.85" />
-        <path d="M10.5 25L16 17L21.5 25" stroke={mutedLine} strokeWidth="1" strokeOpacity="0.55" />
-        <rect x="14.5" y="15.5" width="3" height="3" fill={ink} />
-        <rect x="15" y="4" width="2" height="2" fill={primaryGreen} />
+        <path d="M12.5 12.25H23.5" stroke={primaryGreen} strokeWidth="1.4" />
+        <path d="M8.5 19.75H19.5" stroke={secondaryTeal} strokeWidth="1.4" />
+        <rect x="14.5" y="14.5" width="3" height="3" fill={primaryGreen} />
       </svg>
       {showWordmark && (
         <span
@@ -38,7 +36,7 @@ export default function AtlasLogo({
             isDark ? 'text-[#F4F7F5]' : 'text-[#0F1714]'
           }`}
         >
-          Atlas
+          Stradavora
         </span>
       )}
     </span>

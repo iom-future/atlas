@@ -5,7 +5,7 @@ const FOOTER_COLUMNS = [
       { label: 'Overview', href: '#overview' },
       { label: 'Team', href: '#team' },
       { label: 'Testimonials', href: '#testimonials' },
-      { label: 'Atlas vs. Navigation', href: '#comparison' },
+      { label: 'Stradavora vs. Navigation', href: '#comparison' },
     ],
   },
   {
@@ -72,10 +72,10 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-[#94A39B]">
               <li>
                 <a
-                  href="mailto:briefings@atlasmobility.ai"
+                  href="mailto:briefings@stradavora.com"
                   className="hover:text-[#F4F7F5] transition-colors"
                 >
-                  briefings@atlasmobility.ai
+                  briefings@stradavora.com
                 </a>
               </li>
               <li className="font-mono text-xs">+234 01 440 8200</li>
@@ -88,9 +88,9 @@ export default function Footer() {
         <div className="border-t border-white/[0.12] pt-8 pb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2 text-sm text-[#94A39B]">
             <p className="text-[#F4F7F5]/90">
-              Atlas Urban Intelligence HQ, Victoria Island, Lagos, Nigeria.
+              Stradavora Urban Intelligence HQ, Victoria Island, Lagos, Nigeria.
             </p>
-            <p>© {new Date().getFullYear()} Atlas Urban Intelligence. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Stradavora Urban Intelligence. All rights reserved.</p>
           </div>
 
           {/* Crisp circular monochrome social icons */}
@@ -130,8 +130,8 @@ export default function Footer() {
           aria-hidden="true"
           className="pt-2 pb-4 sm:pb-6 select-none pointer-events-none overflow-hidden"
         >
-          <p className="font-display font-bold tracking-[-0.04em] leading-[0.82] text-[clamp(5.5rem,21vw,19rem)] bg-gradient-to-b from-white/[0.14] via-white/[0.07] to-transparent bg-clip-text text-transparent text-center">
-            Atlas
+          <p className="font-display font-bold tracking-[-0.04em] leading-[0.84] text-[clamp(3.2rem,13.5vw,11.5rem)] bg-gradient-to-b from-white/[0.14] via-white/[0.07] to-transparent bg-clip-text text-transparent text-center">
+            Stradavora
           </p>
         </div>
       </div>

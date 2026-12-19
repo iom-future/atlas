@@ -81,8 +81,8 @@ export default function ProblemAndProcess() {
               From fragmented urban signals to foresight before implementation.
             </h2>
             <p className="text-base text-[#94A39B] leading-relaxed">
-              Atlas combines historical baselines, current conditions, and predictive modeling into a
-              single continuous loop for urban decision-making.
+              Stradavora combines historical baselines, current conditions, and predictive modeling
+              into a single continuous loop for urban decision-making.
             </p>
           </div>
 

@@ -17,7 +17,7 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32">
           <div className="max-w-2xl mb-14">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#22C55E] mb-4">
-              Who Atlas Is For
+              Who Stradavora Is For
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#F4F7F5]">
               Designed for the institutions responsible for how cities move.
@@ -52,15 +52,16 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#15803D] font-medium mb-4">
-                The Atlas Advantage
+                The Stradavora Advantage
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-medium leading-[1.08] text-[#0F1714] mb-6">
                 A city is more than the sum of its roads.
               </h2>
               <p className="text-base sm:text-lg text-[#52605A] leading-relaxed mb-6">
-                Traditional traffic tools look at isolated roads, routes, or intersections. Atlas
-                models urban movement as an interdependent system—linking people, transit networks,
-                infrastructure capacity, economic activity, and environmental shifts.
+                Traditional traffic tools look at isolated roads, routes, or intersections.
+                Stradavora models urban movement as an interdependent system—linking people,
+                transit networks, infrastructure capacity, economic activity, and environmental
+                shifts.
               </p>
               <p className="text-base text-[#52605A] leading-relaxed">
                 Our core value is not showing individuals where to turn. It is giving the teams
@@ -73,7 +74,7 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
             <div className="lg:col-span-5 flex flex-col justify-between border border-[#0F1714]/10 bg-[#F8FAF8] p-8 rounded-sm">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#52605A] mb-4">
-                  What Atlas Is Not
+                  What Stradavora Is Not
                 </p>
                 <ul className="space-y-2.5 mb-8">
                   {NOT_ATLAS.map((item) => (
@@ -86,7 +87,7 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
 
                 <div className="pt-6 border-t border-[#0F1714]/10">
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#15803D] font-medium mb-3">
-                    What Atlas Is
+                    What Stradavora Is
                   </p>
                   <p className="font-display text-lg text-[#0F1714] leading-snug">
                     An urban intelligence layer that helps cities understand, predict, simulate, and
@@ -110,9 +111,9 @@ export default function AudienceAndAdvantage({ onRequestAccess }) {
                   Built for privacy-preserving urban scale.
                 </h3>
                 <p className="text-sm text-[#52605A] leading-relaxed mb-6">
-                  Atlas does not depend on identifying individuals or tracking personal journeys.
-                  All mobility inputs are aggregated, anonymized, and governed to meet municipal
-                  privacy standards.
+                  Stradavora does not depend on identifying individuals or tracking personal
+                  journeys. All mobility inputs are aggregated, anonymized, and governed to meet
+                  municipal privacy standards.
                 </p>
                 <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#15803D] font-medium">
                   <ShieldCheck className="w-4 h-4 shrink-0" />

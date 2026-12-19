@@ -90,7 +90,7 @@ export const CAPABILITIES = [
     summary:
       'Understand how people and vehicles flow between districts, commuter corridors, and high-activity zones over time.',
     description:
-      'Atlas moves beyond surface-level traffic lines to model the underlying behavioral structure of the city—how residential zones feed employment hubs, where arterial load shifts by hour, and how movement evolves across seasons.',
+      'Stradavora moves beyond surface-level traffic lines to model the underlying behavioral structure of the city—how residential zones feed employment hubs, where arterial load shifts by hour, and how movement evolves across seasons.',
     tracks: [
       'Commuter corridors & cross-district exchange',
       'High-activity zones and temporal flow shifts',
@@ -116,7 +116,7 @@ export const CAPABILITIES = [
     ],
     exampleTitle: 'New commercial district transit sizing',
     exampleBody:
-      'A transportation authority evaluates a planned 140,000 m² commercial district. Atlas estimates peak morning arrival volume and identifies two under-served bus corridors requiring 8-minute headways.',
+      'A transportation authority evaluates a planned 140,000 m² commercial district. Stradavora estimates peak morning arrival volume and identifies two under-served bus corridors requiring 8-minute headways.',
   },
   {
     id: 'congestion',
@@ -124,7 +124,7 @@ export const CAPABILITIES = [
     summary:
       'Diagnose why congestion occurs, distinguish recurring structural strain from anomalies, and trace how it propagates.',
     description:
-      'Rather than simply flagging a red road segment, Atlas isolates contributing factors across adjacent intersections, feeder roads, and surrounding commercial activity to identify which nearby corridors can absorb flow.',
+      'Rather than simply flagging a red road segment, Stradavora isolates contributing factors across adjacent intersections, feeder roads, and surrounding commercial activity to identify which nearby corridors can absorb flow.',
     tracks: [
       'Recurring vs. anomalous congestion classification',
       'Network-wide spillover propagation',
@@ -133,7 +133,7 @@ export const CAPABILITIES = [
     ],
     exampleTitle: 'Evening arterial bottleneck diagnosis',
     exampleBody:
-      'An arterial road stalls every weekday at 17:30. Atlas links the queue to staggered office releases two blocks east and a low-clearance turn lane, revealing an operational fix that avoids widening the corridor.',
+      'An arterial road stalls every weekday at 17:30. Stradavora links the queue to staggered office releases two blocks east and a low-clearance turn lane, revealing an operational fix that avoids widening the corridor.',
   },
   {
     id: 'infrastructure',
@@ -158,7 +158,7 @@ export const CAPABILITIES = [
     summary:
       'Connect movement directly to the commercial districts, workplaces, schools, and civic spaces that generate it.',
     description:
-      'Cities are lived environments, not isolated road graphs. Atlas correlates land-use intensity and time-of-day destination patterns with mobility load to reveal how urban life shapes transportation demand.',
+      'Cities are lived environments, not isolated road graphs. Stradavora correlates land-use intensity and time-of-day destination patterns with mobility load to reveal how urban life shapes transportation demand.',
     tracks: [
       'Commercial & employment center pull',
       'Residential departure & return rhythms',
@@ -167,7 +167,7 @@ export const CAPABILITIES = [
     ],
     exampleTitle: 'Waterfront venue & weekday transit overlap',
     exampleBody:
-      'Atlas identifies how midweek evening cultural events overlap with outbound commuter peaks along the waterfront corridor, guiding staged transit dispatch two hours prior to doors.',
+      'Stradavora identifies how midweek evening cultural events overlap with outbound commuter peaks along the waterfront corridor, guiding staged transit dispatch two hours prior to doors.',
   },
   {
     id: 'disruption',
@@ -184,7 +184,7 @@ export const CAPABILITIES = [
     ],
     exampleTitle: 'Phased utility closure impact modeling',
     exampleBody:
-      'Ahead of a six-week avenue closure, Atlas forecasts diversion pressure across four residential side streets and models temporary signal priority on an outer ring road to protect bus reliability.',
+      'Ahead of a six-week avenue closure, Stradavora forecasts diversion pressure across four residential side streets and models temporary signal priority on an outer ring road to protect bus reliability.',
   },
 ]
 
@@ -588,7 +588,7 @@ export const TEAM_MEMBERS = [
   {
     name: 'Funke Alabi',
     role: 'Head of Civic Design & Product',
-    bio: 'Shapes the Atlas analytical workspace with a focus on cartographic clarity for public-sector decision-makers.',
+    bio: 'Shapes the Stradavora analytical workspace with a focus on cartographic clarity for public-sector decision-makers.',
     image: assetUrl('images/team/funke-alabi.jpg'),
   },
 ]
@@ -596,7 +596,7 @@ export const TEAM_MEMBERS = [
 export const TESTIMONIALS = [
   {
     quote:
-      'Before Atlas, we spent months reconciling traffic counts with transit ridership spreadsheets. Now our planning team can test a proposed bus priority corridor in an afternoon and see exactly how spillover affects neighboring districts.',
+      'Before Stradavora, we spent months reconciling traffic counts with transit ridership spreadsheets. Now our planning team can test a proposed bus priority corridor in an afternoon and see exactly how spillover affects neighboring districts.',
     author: 'Engr. Babatunde Fashola-Williams',
     role: 'Director of Corridor Planning',
     organization: 'Metropolitan Transport Authority',
@@ -604,7 +604,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      'Consumer map feeds only told us a bridge was congested every evening at 5:30. Atlas traced the root cause to an upstream arterial merge and staggered commercial egress—saving us from an unnecessary road-widening project.',
+      'Consumer map feeds only told us a bridge was congested every evening at 5:30. Stradavora traced the root cause to an upstream arterial merge and staggered commercial egress—saving us from an unnecessary road-widening project.',
     author: 'Dr. Clara Lindholm',
     role: 'Chief Urban Mobility Planner',
     organization: 'Nordic Civic Infrastructure Office',
@@ -612,7 +612,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      'Evaluating the mobility impact of a 160,000 m² waterfront district used to rely on static five-year-old assumptions. Atlas gave our engineering board a clear, defensible demand forecast across rail, bus, and curbside access.',
+      'Evaluating the mobility impact of a 160,000 m² waterfront district used to rely on static five-year-old assumptions. Stradavora gave our engineering board a clear, defensible demand forecast across rail, bus, and curbside access.',
     author: 'Yusuf Danjuma',
     role: 'Principal Infrastructure Strategist',
     organization: 'West Africa Urban Development Partners',

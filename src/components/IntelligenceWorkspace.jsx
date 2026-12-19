@@ -36,7 +36,7 @@ export default function IntelligenceWorkspace() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#15803D] font-medium mb-4">
-              Atlas Intelligence Workspace &amp; Spatial Layers
+              Stradavora Intelligence Workspace &amp; Spatial Layers
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-medium leading-[1.1] text-[#0F1714]">
               An analytical workspace built for urban decision-makers—not a consumer map.
