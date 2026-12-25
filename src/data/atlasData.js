@@ -556,7 +556,7 @@ const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`
 
 export const TEAM_MEMBERS = [
   {
-    name: 'Chinedu Okafor',
+    name: 'Vitalis Adakwu',
     role: 'Co-Founder & Chief Executive Officer',
     bio: 'Former metropolitan transport systems advisor. Leads city partnerships and long-term urban intelligence strategy.',
     image: assetUrl('images/team/chinedu-okafor.jpg'),
