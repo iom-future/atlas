@@ -1,3 +1,15 @@
+export const OFFICE_ADDRESS = {
+  street: 'Plot 24, Victoria Island Tech Corridor, Adeola Odeku Street',
+  city: 'Lagos',
+  state: 'Lagos State',
+  postalCode: '101241',
+  country: 'Nigeria',
+  countryCode: 'NG',
+  geoRegion: 'NG-LA',
+  formatted:
+    'Plot 24, Victoria Island Tech Corridor, Adeola Odeku Street, Lagos, Lagos State, 101241, Nigeria',
+}
+
 export const CORE_QUESTIONS = [
   {
     question: 'Why is congestion happening?',

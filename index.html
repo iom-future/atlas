@@ -2,23 +2,198 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stradavora — Understand Movement. Shape Tomorrow.</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="%BASE_URL%sitemap.xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#15803D" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Stradavora | AI-Powered Urban Mobility &amp; City Movement Intelligence</title>
+    <meta name="title" content="Stradavora | AI-Powered Urban Mobility &amp; City Movement Intelligence" />
     <meta
       name="description"
-      content="Stradavora is an AI-powered urban mobility and city movement intelligence platform helping cities understand, predict, simulate, and improve how urban systems move."
+      content="Stradavora is an AI-powered urban mobility intelligence platform helping cities diagnose congestion, forecast transit demand, and simulate infrastructure changes."
     />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta
+      name="keywords"
+      content="Stradavora, urban mobility intelligence, city movement intelligence, traffic congestion analysis, transit demand forecasting, urban simulation engine, smart city analytics, geospatial transportation planning, Victoria Island, Lagos, Lagos State, Nigeria"
+    />
+    <meta name="author" content="Stradavora" />
+    <meta name="application-name" content="Stradavora" />
+
+    <!-- Web Crawler & Indexing Directives -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://iom-future.github.io/atlas/" />
+
+    <!-- Regional & Geo SEO -->
+    <meta name="geo.region" content="NG-LA" />
+    <meta name="geo.placename" content="Lagos, Lagos State, Nigeria" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://iom-future.github.io/atlas/" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="Stradavora | AI-Powered Urban Mobility &amp; City Movement Intelligence" />
+    <meta
+      property="og:description"
+      content="Understand Movement. Shape Tomorrow. AI-powered urban mobility intelligence helping cities understand, predict, simulate, and improve how urban systems move."
+    />
+    <meta property="og:site_name" content="Stradavora" />
+    <meta property="og:image" content="https://iom-future.github.io/atlas/og-preview.svg" />
+    <meta property="og:image:alt" content="Stradavora Urban Mobility and City Movement Intelligence Platform" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://iom-future.github.io/atlas/" />
+    <meta name="twitter:title" content="Stradavora | AI-Powered Urban Mobility &amp; City Movement Intelligence" />
+    <meta
+      name="twitter:description"
+      content="Understand Movement. Shape Tomorrow. AI-powered urban mobility and city movement simulation platform."
+    />
+    <meta name="twitter:image" content="https://iom-future.github.io/atlas/og-preview.svg" />
+    <meta name="twitter:image:alt" content="Stradavora Urban Mobility and City Movement Intelligence Platform" />
+
+    <!-- Preload & Google Fonts -->
     <link rel="preload" as="image" href="%BASE_URL%images/hero-urban-mesh.jpg" fetchpriority="high" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Schema.org Structured Data (Organization, WebSite, SoftwareApplication, FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://iom-future.github.io/atlas/#organization",
+            "name": "Stradavora",
+            "url": "https://iom-future.github.io/atlas/",
+            "logo": "https://iom-future.github.io/atlas/favicon.svg",
+            "slogan": "Understand Movement. Shape Tomorrow.",
+            "description": "AI-powered urban mobility and city movement intelligence platform helping cities, transportation authorities, and urban planners understand, predict, simulate, and improve how urban systems move.",
+            "email": "briefings@stradavora.com",
+            "telephone": "+234 01 440 8200",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Plot 24, Victoria Island Tech Corridor, Adeola Odeku Street",
+              "addressLocality": "Lagos",
+              "addressRegion": "Lagos State",
+              "postalCode": "101241",
+              "addressCountry": "NG"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://iom-future.github.io/atlas/#website",
+            "url": "https://iom-future.github.io/atlas/",
+            "name": "Stradavora",
+            "description": "Understand Movement. Shape Tomorrow. Urban mobility and city movement intelligence platform.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://iom-future.github.io/atlas/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Stradavora",
+            "url": "https://iom-future.github.io/atlas/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web-based",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "City Briefing & Metropolitan Pilot Programme"
+            },
+            "description": "Stradavora unifies fragmented urban mobility signals so cities, transportation authorities, and planners can diagnose congestion root causes, forecast transit demand, and simulate infrastructure interventions before construction.",
+            "creator": {
+              "@id": "https://iom-future.github.io/atlas/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why is congestion happening?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stradavora traces recurring bottlenecks back to corridor geometry, signal timing, and adjacent district activity, isolating root causes across intersections, feeder roads, and surrounding commercial land use rather than merely displaying red traffic lines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where will demand emerge next?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stradavora combines historical movement baselines, land-use signals, and infrastructure profiles to forecast hourly, weekly, and long-term shifts across commuter arteries, public transit corridors, and developing commercial zones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What infrastructure is underutilized?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stradavora measures actual corridor capacity, intersection throughput, parking pressure, and public transit coverage against real movement demand to pinpoint idle capacity and high-impact capital improvements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How will an intervention ripple outward?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Through the City Simulation Engine, Stradavora models proposed transit corridors, new connector roads, road closures, signal redesigns, and commercial developments across the entire urban network before committing capital."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is Stradavora different from consumer navigation apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Consumer navigation sites route individual drivers from Point A to Point B using short-term ETAs. Stradavora is an analytical urban intelligence workspace built for city decision-makers to diagnose structural bottlenecks, forecast multi-horizon demand, and run counterfactual simulations."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Stradavora protect citizen privacy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stradavora is built exclusively on aggregated, anonymized flow graphs—unifying traffic sensor telemetry, GTFS public transit feeds, road geometry, and environmental context—without identifying individuals or tracking personal journeys."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who is Stradavora designed for?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stradavora is designed for city governments, transportation authorities, urban planners, mobility operators, infrastructure developers, and research institutions responsible for how metropolitan networks move."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#F8FAF8] text-[#0F1714] antialiased selection:bg-[#15803D]/15 selection:text-[#0F1714]">
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; color: #0F1714;">
+        <h1>Stradavora — Urban Mobility &amp; City Movement Intelligence</h1>
+        <p>Understand Movement. Shape Tomorrow. Stradavora is an AI-powered urban mobility and city movement intelligence platform helping cities, transportation authorities, and planners understand congestion, forecast demand, and simulate infrastructure changes before they are built.</p>
+        <p>Address: Plot 24, Victoria Island Tech Corridor, Adeola Odeku Street, Lagos, Lagos State, 101241, Nigeria.</p>
+        <p>Please enable JavaScript to experience the full interactive Stradavora platform.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

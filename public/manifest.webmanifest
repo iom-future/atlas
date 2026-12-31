@@ -1,0 +1,16 @@
+{
+  "name": "Stradavora | Urban Mobility & City Movement Intelligence",
+  "short_name": "Stradavora",
+  "description": "AI-powered urban mobility and city movement intelligence platform helping cities understand, predict, simulate, and improve how urban systems move.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8FAF8",
+  "theme_color": "#15803D",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

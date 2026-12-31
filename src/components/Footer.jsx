@@ -1,3 +1,6 @@
+import { MapPin } from 'lucide-react'
+import { OFFICE_ADDRESS } from '../data/atlasData'
+
 const FOOTER_COLUMNS = [
   {
     heading: 'Company',
@@ -86,10 +89,11 @@ export default function Footer() {
 
         {/* Horizontal Divider */}
         <div className="border-t border-white/[0.12] pt-8 pb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2 text-sm text-[#94A39B]">
-            <p className="text-[#F4F7F5]/90">
-              Stradavora Urban Intelligence HQ, Victoria Island, Lagos, Nigeria.
-            </p>
+          <div className="space-y-2.5 text-sm text-[#94A39B]">
+            <address className="not-italic flex items-start gap-2 text-[#F4F7F5]/90 leading-relaxed">
+              <MapPin className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{OFFICE_ADDRESS.formatted}</span>
+            </address>
             <p>© {new Date().getFullYear()} Stradavora Urban Intelligence. All rights reserved.</p>
           </div>
 
